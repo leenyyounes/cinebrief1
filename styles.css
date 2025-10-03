@@ -1,0 +1,146 @@
+/* Animate background gradient */
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(270deg, #0a0f1f, #1c2a44, #0a0f1f);
+  background-size: 600% 600%;
+  animation: gradientBG 20s ease infinite;
+  overflow-x: hidden;
+  color: #e0e0e0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  animation: fadeSlide 1s ease forwards;
+}
+
+h1, h2 {
+  color: #c0c0c0;
+  margin-bottom: 20px;
+  text-shadow: 0px 0px 20px rgba(255,255,255,0.2);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeSlide 1s forwards;
+}
+
+h1 {
+  animation-delay: 0.2s;
+}
+
+h2 {
+  animation-delay: 0.4s;
+}
+
+button, .option, .movie-card {
+  background: #1c2a44;
+  color: #e0e0e0;
+  border: 2px solid #c0c0c0;
+  border-radius: 15px;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+button:hover, .option:hover {
+  background: #c0c0c0;
+  color: #0a0f1f;
+  transform: scale(1.1) rotate(-1deg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.options-grid, .movies-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.movie-card {
+  width: 350px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease-in-out;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeSlide 0.8s forwards;
+}
+
+.movie-card:nth-child(1) { animation-delay: 0.2s; }
+.movie-card:nth-child(2) { animation-delay: 0.4s; }
+.movie-card:nth-child(3) { animation-delay: 0.6s; }
+
+.movie-card:hover {
+  transform: scale(1.08) translateY(-10px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.7);
+}
+
+.movie-card img {
+  width: 300px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.movie-card img:hover {
+  transform: scale(1.12) rotate(-1deg);
+}
+
+/* Fade in + slide up animation */
+@keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Particles animation */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 4px;
+  height: 4px;
+  animation: moveParticle 10s linear infinite;
+}
+
+@keyframes moveParticle {
+  0% {transform: translateY(0) translateX(0);}
+  100% {transform: translateY(-120vh) translateX(30vw);}
+}
